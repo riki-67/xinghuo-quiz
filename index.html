@@ -3,309 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>星火刷题 · 毛概题库</title>
-  <meta name="description" content="毛概刷题小程序：按单元整理的单选、多选、判断题，带连对、经验值和会自动记录的错题本。">
-  <meta name="theme-color" content="#221b15">
+  <title>毛概刷题 · 题库练习</title>
+  <meta name="description" content="毛概题库练习：按单元刷选择题与判断题，自动记录错题。">
+  <meta name="theme-color" content="#ffffff">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
   <link rel="stylesheet" href="./css/app.css">
 </head>
 <body>
-  <!-- SVG sprite -->
-  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
-    <defs>
-      <linearGradient id="gradFlameOuter" x1="0" y1="0" x2="0.35" y2="1">
-        <stop offset="0" stop-color="#ffbe4d"/>
-        <stop offset="0.52" stop-color="#f27632"/>
-        <stop offset="1" stop-color="#c9472e"/>
-      </linearGradient>
-      <linearGradient id="gradFlameInner" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fff1a6"/>
-        <stop offset="1" stop-color="#ffc449"/>
-      </linearGradient>
-    </defs>
-    <symbol id="ic-flame" viewBox="0 0 160 180">
-      <path d="M82 5c3 29 16 41 32 60 16 18 30 35 30 63 0 32-27 48-65 48-38 0-66-19-66-52 0-23 11-38 27-53 2 13 7 24 15 34 3-31 9-61 27-100Z" fill="url(#gradFlameOuter)"/>
-      <path d="M84 73c9 16 17 26 17 44 0 19-14 32-32 32-20 0-33-14-33-32 0-15 8-25 19-38 1 11 5 19 12 25 2-12 8-21 17-31Z" fill="url(#gradFlameInner)"/>
-      <ellipse cx="68" cy="111" rx="6.4" ry="8.6" fill="#2b1b12"/>
-      <ellipse cx="98" cy="111" rx="6.4" ry="8.6" fill="#2b1b12"/>
-      <circle cx="70.3" cy="108" r="2.1" fill="#fff7e6"/>
-      <circle cx="100.3" cy="108" r="2.1" fill="#fff7e6"/>
-      <path d="M73 127c5 6 18 6 24 0" fill="none" stroke="#2b1b12" stroke-width="4.2" stroke-linecap="round"/>
-      <ellipse cx="53" cy="127" rx="7" ry="4.6" fill="#e85e42" opacity=".55"/>
-      <ellipse cx="116" cy="127" rx="7" ry="4.6" fill="#e85e42" opacity=".55"/>
-    </symbol>
-    <symbol id="ic-star4" viewBox="0 0 24 24">
-      <path d="M12 1.6c.7 6 4.2 9.5 10.4 10.4-6.2.9-9.7 4.4-10.4 10.4C11.3 16.4 7.8 12.9 1.6 12 7.8 11.1 11.3 7.6 12 1.6Z" fill="currentColor"/>
-    </symbol>
-    <symbol id="ic-arrow" viewBox="0 0 24 24">
-      <path d="M4.5 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="ic-book" viewBox="0 0 24 24">
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Zm0 13A2.5 2.5 0 0 1 6.5 16H20M8 7.5h8M8 11h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-  </svg>
-
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <button class="brand" id="brandHome" type="button" aria-label="星火刷题，回到首页">
-        <svg class="brand-mark" viewBox="0 0 160 180" aria-hidden="true"><use href="#ic-flame"></use></svg>
-        <span class="brand-text"><strong>星火刷题</strong><small>毛概 · 期末冲刺</small></span>
-      </button>
-
+      <button class="brand" id="brandHome" type="button">毛概刷题</button>
       <nav class="main-nav" aria-label="主导航">
-        <button class="nav-btn is-active" type="button" data-nav="home"><span class="nav-ico" aria-hidden="true">🧭</span><span class="nav-label"><span class="nav-long">章节闯关</span><span class="nav-short">闯关</span></span></button>
-        <button class="nav-btn" type="button" data-nav="wrong"><span class="nav-ico" aria-hidden="true">📕</span><span class="nav-label">错题本</span><span class="nav-count" id="navWrongCount">0</span></button>
-        <button class="nav-btn" type="button" data-nav="history"><span class="nav-ico" aria-hidden="true">📈</span><span class="nav-label"><span class="nav-long">学习记录</span><span class="nav-short">记录</span></span></button>
+        <button class="nav-btn is-active" type="button" data-nav="home">章节练习</button>
+        <button class="nav-btn" type="button" data-nav="wrong">错题本<span class="nav-count" id="navWrongCount">0</span></button>
       </nav>
-
-      <div class="topbar-actions">
-        <button class="icon-btn" id="soundToggle" type="button" aria-label="关闭音效" title="音效开关">🔊</button>
-      </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============ HOME ============ -->
-    <section class="view view-home" id="view-home">
-      <div class="hero">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>毛泽东思想和中国特色社会主义理论体系概论 · 刷题小程序</div>
-          <h1>把厚厚的书，<br>刷成一颗颗<span class="spark-word">星火<svg class="spark-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star4"></use></svg></span>。</h1>
-          <p class="hero-lead">按单元整理 <strong id="heroTotal">405</strong> 道单选、多选与判断题。做错的题会自己走进错题本，下一次见面，就是老朋友了。</p>
-          <div class="hero-cta">
-            <button class="btn btn-sun btn-lg" id="btnDaily" type="button"><span aria-hidden="true">✨</span> 今日一练 <span class="btn-sub">10 题</span></button>
-            <button class="btn btn-ghost-light" id="btnRandom" type="button">全库随机 20 题 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
-          </div>
-          <div class="hero-stats" aria-label="学习概况">
-            <div class="stat"><strong id="statSolved">0</strong><span>已刷题次</span></div>
-            <div class="stat"><strong id="statAcc">—</strong><span>总正确率</span></div>
-            <div class="stat"><strong id="statStreak">0</strong><span>连续打卡 · 天</span></div>
-            <div class="stat"><strong id="statWrong">0</strong><span>待攻克错题</span></div>
-          </div>
-        </div>
-        <aside class="hero-side" aria-label="小火苗与今日进度">
-          <div class="mascot-stage">
-            <span class="mascot-spark s1" aria-hidden="true"></span>
-            <span class="mascot-spark s2" aria-hidden="true"></span>
-            <span class="mascot-spark s3" aria-hidden="true"></span>
-            <svg class="mascot-svg" viewBox="0 0 160 180" role="img" aria-label="小火苗"><use href="#ic-flame"></use></svg>
-            <div class="mascot-bubble" id="mascotSpeech">今天也来点星火？</div>
-          </div>
-          <div class="daily-card">
-            <div class="daily-ring" id="dailyRing"><div class="ring-inner"><strong id="dailyCount">0</strong><span>/20</span></div></div>
-            <div class="daily-info">
-              <span class="eyebrow small light">今日小目标</span>
-              <strong id="dailyStatus">刷 20 题，点亮小火苗</strong>
-              <span class="level-line"><span id="levelName">拾火者</span><span class="dot">·</span><span id="xpNum">0</span> XP</span>
-              <div class="xp-track"><span id="xpFill"></span></div>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="section-head">
+    <!-- 首页：单元列表 -->
+    <section class="view" id="view-home">
+      <div class="home-head">
         <div>
-          <span class="eyebrow small">闯关地图</span>
-          <h2>挑一个单元，开刷。</h2>
+          <h1>章节练习</h1>
+          <p class="lede">按教材单元整理，共 <strong id="heroTotal">411</strong> 道选择题与判断题。</p>
         </div>
-        <p class="section-desc">九个章节加一个判断题专项，按教材顺序排好。每个单元都能只拿 10 题热身，也可以把整章一次刷完。</p>
+        <div class="home-stats" aria-label="学习概况">
+          <span>已练 <strong id="statSeen">0</strong> / <span id="statTotal">411</span></span>
+          <span>正确率 <strong id="statAcc">—</strong></span>
+          <span>错题 <strong id="statWrong">0</strong></span>
+        </div>
       </div>
-
       <div class="unit-grid" id="unitGrid"></div>
-
-      <div class="home-tip">
-        <div class="home-tip-icon" aria-hidden="true">🌱</div>
-        <div><strong>刷题小贴士</strong><span>不用一上来就刷完整章。每天 10 题，错的收进错题本，第二天先重练错题——比一口气囫囵吞枣管用得多。</span></div>
-      </div>
     </section>
 
-    <!-- ============ WRONG BOOK ============ -->
-    <section class="view view-wrong hidden" id="view-wrong">
+    <!-- 错题本 -->
+    <section class="view hidden" id="view-wrong">
       <div class="page-head">
         <div>
-          <span class="eyebrow small">错题本</span>
-          <h2>错过的题，再收服一次。</h2>
-          <p>每次做错的题都会自动记在这里。在“错题重练”里答对，就会盖上“已掌握”的印章；再错一次，它又会回到待攻克里。</p>
+          <h1>错题本</h1>
+          <p class="lede">做错的题会自动记在这里。重练时答对，会自动移出。</p>
         </div>
         <div class="page-actions">
-          <button class="btn btn-primary" id="btnRedoWrong" type="button">重练待攻克 <span class="count-chip" id="wrongTodoCount">0</span></button>
-          <button class="btn btn-soft" id="btnClearMastered" type="button">清除已掌握</button>
-          <button class="btn btn-ghost" id="btnClearAllWrong" type="button">清空全部</button>
+          <button class="btn btn-primary" id="btnRedoWrong" type="button">重练错题<span class="btn-count" id="wrongTodoCount">0</span></button>
+          <button class="btn btn-plain" id="btnClearWrong" type="button">清空错题本</button>
         </div>
       </div>
-
       <div class="filter-row">
-        <div class="chip-group" id="wrongStatusChips" role="tablist" aria-label="错题状态筛选">
-          <button class="chip is-active" type="button" data-wrong-status="all">全部 <b id="wrongAllNum">0</b></button>
-          <button class="chip" type="button" data-wrong-status="todo">待攻克 <b id="wrongTodoNum">0</b></button>
-          <button class="chip" type="button" data-wrong-status="mastered">已掌握 <b id="wrongMasteredNum">0</b></button>
-        </div>
-        <label class="select-wrap">
-          <span class="visually-hidden">按单元筛选</span>
-          <select id="wrongUnitFilter" class="select"></select>
-        </label>
+        <label for="wrongUnitFilter">按单元查看</label>
+        <select id="wrongUnitFilter" class="select"></select>
       </div>
-
       <div class="wrong-list" id="wrongList"></div>
-      <div class="empty-state hidden" id="wrongEmpty">
-        <div class="empty-art" aria-hidden="true">📭</div>
-        <h3 id="wrongEmptyTitle">错题本还是空的</h3>
-        <p id="wrongEmptyText">去刷几题吧，错题会自动来报到。</p>
-        <button class="btn btn-primary" type="button" data-nav="home">去章节闯关</button>
+      <div class="empty hidden" id="wrongEmpty">
+        <p id="wrongEmptyText">错题本还是空的。去刷几题，错题会自动记在这里。</p>
+        <button class="btn btn-primary" type="button" data-nav="home">去章节练习</button>
       </div>
     </section>
 
-    <!-- ============ HISTORY ============ -->
-    <section class="view view-history hidden" id="view-history">
-      <div class="page-head">
-        <div>
-          <span class="eyebrow small">学习记录</span>
-          <h2>每一次刷题，都算数。</h2>
-          <p>练习记录只保存在这台设备上，不会上传到任何服务器。换一台设备或清理浏览器数据后，记录不会跟过去。</p>
-        </div>
-        <div class="page-actions">
-          <button class="btn btn-soft" id="btnClearHistory" type="button">清空练习记录</button>
-        </div>
-      </div>
-
-      <div class="metric-grid" id="historyMetrics"></div>
-      <div class="history-list" id="historyList"></div>
-      <div class="empty-state hidden" id="historyEmpty">
-        <div class="empty-art" aria-hidden="true">🗒️</div>
-        <h3>还没有练习记录</h3>
-        <p>完成第一组题，这里就会留下你的一小簇星火。</p>
-        <button class="btn btn-primary" type="button" data-nav="home">去刷第一组</button>
-      </div>
-    </section>
-
-    <!-- ============ QUIZ ============ -->
-    <section class="view view-quiz hidden" id="view-quiz">
+    <!-- 刷题 -->
+    <section class="view hidden" id="view-quiz">
       <div class="quiz-shell">
         <div class="quiz-top">
-          <button class="icon-btn" id="btnQuitQuiz" type="button" aria-label="退出本轮练习" title="退出本轮练习">✕</button>
-          <div class="quiz-title-wrap">
-            <span class="eyebrow small" id="quizUnitLabel">第一章</span>
-            <strong id="quizTitle">练习</strong>
-          </div>
-          <div class="quiz-top-right">
-            <div class="timer" id="quizTimer" title="用时">00:00</div>
-            <div class="combo-badge hidden" id="comboBadge" aria-live="polite"><span aria-hidden="true">🔥</span> 连对 <b id="comboNum">0</b></div>
-          </div>
+          <button class="text-btn" id="btnQuitQuiz" type="button">← 退出</button>
+          <span class="quiz-title" id="quizTitle"></span>
+          <span class="quiz-progress-text" id="quizProgressText">1 / 10</span>
         </div>
-
-        <div class="quiz-progress">
-          <div class="bar"><span id="quizProgressFill"></span></div>
-          <span id="quizProgressText" class="progress-text">1 / 10</span>
-        </div>
+        <div class="progress"><span id="quizProgressFill"></span></div>
 
         <div class="quiz-card" id="quizCard">
           <div class="q-meta">
-            <span class="type-badge" id="qTypeBadge">单选题</span>
+            <span class="q-type" id="qTypeBadge">单选题</span>
             <span class="q-num" id="qNumLabel">第 1 题</span>
-            <span class="q-flag hidden" id="qNoteFlag">曾答错 · 这次拿下它</span>
           </div>
           <h2 class="q-stem" id="qStem"></h2>
           <div class="options" id="qOptions" role="group" aria-label="选项"></div>
-          <div class="quiz-feedback hidden" id="quizFeedback" aria-live="polite"></div>
+          <div class="feedback hidden" id="quizFeedback" aria-live="polite"></div>
           <div class="quiz-actions">
-            <button class="btn btn-text" id="btnReveal" type="button">不会，直接看解析</button>
-            <button class="btn btn-primary btn-lg" id="btnSubmit" type="button" disabled>确认答案</button>
-            <button class="btn btn-primary btn-lg hidden" id="btnNext" type="button">下一题 <span class="arrow" aria-hidden="true">→</span></button>
+            <button class="btn btn-primary" id="btnSubmit" type="button" disabled>确认答案</button>
+            <button class="btn btn-primary hidden" id="btnNext" type="button">下一题</button>
           </div>
         </div>
-        <p class="kbd-hint">键盘：A / B / C / D 或 1 / 2 / 3 / 4 选择 · Enter 确认或下一题</p>
       </div>
     </section>
 
-    <!-- ============ RESULT ============ -->
-    <section class="view view-result hidden" id="view-result">
-      <div class="result-shell" id="resultShell">
-        <div class="result-top">
-          <button class="icon-btn" id="btnResultHome0" type="button" aria-label="返回首页" title="返回首页">←</button>
-          <span class="eyebrow small">本轮结果</span>
+    <!-- 结果 -->
+    <section class="view hidden" id="view-result">
+      <div class="result-shell">
+        <div class="result-head">
+          <span class="result-label">练习结果</span>
+          <h1 id="resultHeadline">答对 7 / 10</h1>
+          <p id="resultSub" class="lede"></p>
         </div>
-        <div class="result-hero">
-          <div class="result-copy">
-            <div class="result-mascot" aria-hidden="true">
-              <svg viewBox="0 0 160 180"><use href="#ic-flame"></use></svg>
-            </div>
-            <h2 id="resultHeadline">星火燎原！</h2>
-            <p id="resultSub"></p>
-            <div class="result-chips">
-              <span>用时 <b id="resultTime">0:00</b></span>
-              <span>最高连对 <b id="resultCombo">0</b></span>
-              <span>经验 <b id="resultXp">+0</b></span>
-            </div>
-          </div>
-          <div class="score-ring" id="resultRing">
-            <div class="score-ring-inner">
-              <div class="score-main"><strong id="resultScore">0</strong><span id="resultTotal">/10</span></div>
-              <small id="resultPct">0%</small>
-            </div>
-          </div>
-        </div>
-
         <div class="result-actions">
-          <button class="btn btn-primary btn-lg" id="btnResultRedoWrong" type="button">只重练本轮错题</button>
-          <button class="btn btn-soft" id="btnResultAgain" type="button">再来一组</button>
-          <button class="btn btn-ghost" id="btnResultHome" type="button">回到首页</button>
+          <button class="btn btn-primary" id="btnResultRedoWrong" type="button">重练本轮错题</button>
+          <button class="btn btn-plain" id="btnResultAgain" type="button">再练一组</button>
+          <button class="btn btn-link" id="btnResultHome" type="button">返回首页</button>
         </div>
-
         <div class="result-review" id="resultReview"></div>
-        <div class="perfect-panel hidden" id="resultPerfect">
-          <div class="perfect-star" aria-hidden="true">✦</div>
-          <h3>全部答对，小火苗都惊呆了。</h3>
-          <p>这一组没有错题。换一组新的，或者去挑战一个还没探完的单元吧。</p>
+        <div class="perfect hidden" id="resultPerfect">
+          <p>这一组全部答对，没有错题。</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>星火刷题 · 毛概期末复习小工具</span>
-    <span>题目整理自课程复习题库，已逐题校对 · 数据保存在本机浏览器</span>
+    <span>题库来自课程复习资料原文，仅作复习使用。</span>
+    <span>练习记录与错题只保存在本机浏览器。</span>
   </footer>
 
-  <!-- ============ SETUP MODAL ============ -->
-  <div class="modal-backdrop hidden" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+  <!-- 开始前的简单设置 -->
+  <div class="modal hidden" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
     <div class="modal-card">
-      <button class="icon-btn modal-close" id="setupClose" type="button" aria-label="关闭">✕</button>
-      <span class="eyebrow small" id="setupNo">第一章</span>
-      <h3 id="setupTitle">毛泽东思想及其历史地位</h3>
-      <p class="modal-desc" id="setupDesc"></p>
-
-      <div class="setup-group" id="setupTypeGroup">
-        <label>题型</label>
-        <div class="seg" id="setupType"></div>
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow" id="setupNo"></span>
+          <h3 id="setupTitle"></h3>
+        </div>
+        <button class="text-btn" id="setupClose" type="button">关闭</button>
       </div>
-      <div class="setup-group">
-        <label>题量</label>
+      <p class="modal-desc" id="setupDesc"></p>
+      <div class="field">
+        <span class="field-label">题量</span>
         <div class="seg" id="setupCount"></div>
       </div>
-      <div class="setup-group">
-        <label>顺序</label>
-        <div class="seg" id="setupOrder"></div>
-      </div>
-      <div class="setup-group">
-        <label>模式</label>
+      <div class="field">
+        <span class="field-label">模式</span>
         <div class="seg" id="setupMode"></div>
       </div>
-
-      <div class="setup-foot">
-        <span class="setup-hint" id="setupHint"></span>
-        <button class="btn btn-primary btn-lg" id="setupStart" type="button">点火，开始刷题 <span class="arrow" aria-hidden="true">→</span></button>
+      <div class="modal-foot">
+        <span class="modal-hint" id="setupHint"></span>
+        <button class="btn btn-primary" id="setupStart" type="button">开始练习</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
-
-  <noscript>
-    <div class="noscript">这个小工具需要启用 JavaScript 才能刷题。请在浏览器设置中允许 JavaScript 后刷新页面。</div>
-  </noscript>
+  <noscript><div class="noscript">这个小工具需要启用 JavaScript 才能使用，请在浏览器中允许 JavaScript。</div></noscript>
 
   <script src="./js/questions.js"></script>
   <script src="./js/app.js"></script>

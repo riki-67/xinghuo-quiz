@@ -1,5 +1,5 @@
-/* 星火刷题 · service worker：让 GitHub Pages 上的页面也可以离线使用 */
-const CACHE_NAME = 'xinghuo-quiz-v2';
+/* 毛概刷题 · service worker（离线缓存） */
+const CACHE_NAME = 'maogai-quiz-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,9 +14,7 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -36,11 +34,7 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
-        .then((resp) => {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          return resp;
-        })
+        .then((resp) => { const copy = resp.clone(); caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)); return resp; })
         .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
     );
     return;
@@ -49,11 +43,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(req).then((resp) => {
-        const copy = resp.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        return resp;
-      });
+      return fetch(req).then((resp) => { const copy = resp.clone(); caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)); return resp; });
     })
   );
 });
