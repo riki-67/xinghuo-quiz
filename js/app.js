@@ -62,6 +62,7 @@
   function fmtWhen(ts) { if (!ts) return '—'; const d = new Date(ts); return `${d.getMonth() + 1} 月 ${d.getDate()} 日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
   function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('is-show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('is-show'), 2200); }
   function noteHtml(q) { return q.note ? `<div class="note-box"><strong>说明：</strong>${esc(q.note)}</div>` : ''; }
+  function explainHtml(q) { return q.explain ? `<div class="explain-box"><strong>解析：</strong>${esc(q.explain)}</div>` : ''; }
 
   // ---------- navigation ----------
   function renderNavCounts() {
@@ -261,10 +262,10 @@
       fb.innerHTML = '<div class="fb-title">已记录答案</div><p>测试模式下先不显示对错，交卷后统一查看。</p>';
     } else if (correct) {
       fb.classList.add('correct');
-      fb.innerHTML = `<div class="fb-title">答对了</div><p>正确答案：<span class="good">${esc(formatAnswer(q))}</span></p>${noteHtml(q)}`;
+      fb.innerHTML = `<div class="fb-title">答对了</div><p>正确答案：<span class="good">${esc(formatAnswer(q))}</span></p>${explainHtml(q)}${noteHtml(q)}`;
     } else {
       fb.classList.add('wrong');
-      fb.innerHTML = `<div class="fb-title">答错了</div><p>你的答案：<span class="bad">${esc(pickedDisplay(q, picked))}</span>　正确答案：<span class="good">${esc(formatAnswer(q))}</span></p>${noteHtml(q)}`;
+      fb.innerHTML = `<div class="fb-title">答错了</div><p>你的答案：<span class="bad">${esc(pickedDisplay(q, picked))}</span>　正确答案：<span class="good">${esc(formatAnswer(q))}</span></p>${explainHtml(q)}${noteHtml(q)}`;
     }
     fb.classList.remove('hidden');
   }
@@ -327,28 +328,21 @@
     const redo = $('#btnResultRedoWrong');
     if (result.missed.length) { redo.classList.remove('hidden'); redo.disabled = false; redo.textContent = `重练本轮错题（${result.missed.length}）`; } else redo.classList.add('hidden');
     const review = $('#resultReview');
-    const missed = [];
-    for (let i = 0; i < result.questions.length; i++) {
-      const a = result.answers[i];
-      if (!a || !a.correct) missed.push({ i, q: result.questions[i], a: a || { picked: '' } });
-    }
-    if (missed.length) {
-      review.classList.remove('hidden');
-      review.innerHTML = `<h3 class="review-title">本轮错题<small>${missed.length} 道 · 点击“重练本轮错题”可以只刷这些题</small></h3>` + missed.map(({ i, q, a }) => {
-        const unit = UNIT_BY_ID[q.unitId];
-        return `<article class="review-item">
-          <div class="review-top"><span class="unit-pill">${esc(unit.no)}</span><span class="type-pill">${TYPE_LABEL[q.type]}</span><span class="wrong-index">本轮第 ${i + 1} 题</span></div>
-          <h4 class="review-stem">${stemHtml(q.stem)}</h4>
-          ${reviewOptionsHtml(q, a.picked || '')}
-          <div class="answer-row"><span>你的答案：<b class="bad">${esc(a.picked ? pickedDisplay(q, a.picked) : '未作答')}</b></span><span>正确答案：<b class="good">${esc(formatAnswer(q))}</b></span></div>
-          ${noteHtml(q)}
-        </article>`;
-      }).join('');
-      $('#resultPerfect').classList.add('hidden');
-    } else {
-      review.classList.add('hidden'); review.innerHTML = '';
-      $('#resultPerfect').classList.remove('hidden');
-    }
+    review.classList.remove('hidden');
+    $('#resultPerfect').classList.add('hidden');
+    review.innerHTML = `<h3 class="review-title">本轮题目与解析<small>共 ${result.questions.length} 道 · 含每道题的解析</small></h3>` + result.questions.map((q, i) => {
+      const a = result.answers[i] || { picked: '', correct: false };
+      const ok = !!a.correct;
+      const unit = UNIT_BY_ID[q.unitId];
+      return `<article class="review-item ${ok ? 'is-right' : 'is-wrong'}">
+        <div class="review-top"><span class="unit-pill">${esc(unit.no)}</span><span class="type-pill">${TYPE_LABEL[q.type]}</span><span class="result-badge ${ok ? 'right' : 'wrong'}">${ok ? '✓ 答对' : '✗ 答错'}</span><span class="wrong-index">本轮第 ${i + 1} 题</span></div>
+        <h4 class="review-stem">${stemHtml(q.stem)}</h4>
+        ${reviewOptionsHtml(q, a.picked || '')}
+        <div class="answer-row"><span>你的答案：<b class="${ok ? 'good' : 'bad'}">${esc(a.picked ? pickedDisplay(q, a.picked) : '未作答')}</b></span><span>正确答案：<b class="good">${esc(formatAnswer(q))}</b></span></div>
+        ${explainHtml(q)}
+        ${noteHtml(q)}
+      </article>`;
+    }).join('');
   }
   function redoMissed() {
     if (!lastResult || !lastResult.missed.length) return;
@@ -395,6 +389,7 @@
       <h3 class="wrong-stem">${stemHtml(q.stem)}</h3>
       ${reviewOptionsHtml(q, e.lastPicked || '')}
       <div class="answer-row"><span>上次答案：<b class="bad">${esc(e.lastPicked ? pickedDisplay(q, e.lastPicked) : '未作答')}</b></span><span>正确答案：<b class="good">${esc(formatAnswer(q))}</b></span></div>
+      ${explainHtml(q)}
       ${noteHtml(q)}
       <div class="wrong-foot"><span>最近做错：${esc(fmtWhen(e.lastWrongAt))}</span><button class="text-btn" type="button" data-remove-wrong="${esc(q.id)}">移出错题本</button></div>
     </article>`).join('');

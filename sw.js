@@ -1,5 +1,5 @@
 /* 毛概刷题 · service worker（离线缓存） */
-const CACHE_NAME = 'maogai-quiz-v3';
+const CACHE_NAME = 'maogai-quiz-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
